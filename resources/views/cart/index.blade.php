@@ -18,7 +18,7 @@
                                 @foreach($cart as $id => $details)
                                     <li class="p-6 flex flex-col sm:flex-row items-center gap-6">
                                         <div class="w-24 h-24 flex-shrink-0 bg-gray-100 rounded-md overflow-hidden">
-                                            <img src="{{ (isset($details['image']) && $details['image']) ? asset('storage/' . $details['image']) : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop' }}" alt="{{ $details['name'] }}" class="w-full h-full object-cover">
+                                            <img src="{{ (isset($details['image']) && $details['image']) ? asset('storage/' . $details['image']) : 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop' }}" alt="{{ $details['name'] }}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600&auto=format&fit=crop';">
                                         </div>
                                         
                                         <div class="flex-1 flex flex-col justify-between w-full">

@@ -31,7 +31,7 @@
                     @endforeach
                 </div>
 
-                <button type="button" data-theme-toggle class="inline-flex h-10 w-10 items-center justify-center rounded-full border transition hover:-translate-y-0.5" style="border-color: var(--line); background: rgba(255, 252, 248, 0.74); color: var(--muted);" aria-label="Toggle dark mode">
+                <button type="button" data-theme-toggle data-theme-manual="1" onclick="window.toggleTheme && window.toggleTheme()" class="inline-flex h-10 w-10 items-center justify-center rounded-full border transition hover:-translate-y-0.5" style="border-color: var(--line); background: rgba(255, 252, 248, 0.74); color: var(--muted); position: relative; z-index: 60; pointer-events: auto;" aria-label="Toggle dark mode">
                     <span data-theme-icon>☾</span>
                 </button>
 

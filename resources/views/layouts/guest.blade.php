@@ -38,5 +38,96 @@
                 </div>
             </main>
         </div>
+
+        <script>
+            (() => {
+                const root = document.documentElement;
+                if (root.dataset.themeInit) {
+                    return;
+                }
+                root.dataset.themeInit = '1';
+
+                const lightTheme = {
+                    '--canvas': '#f7efe5',
+                    '--canvas-strong': '#efe2d1',
+                    '--panel': 'rgba(255, 250, 244, 0.84)',
+                    '--panel-strong': '#fff7ef',
+                    '--ink': '#433126',
+                    '--muted': '#796351',
+                    '--line': 'rgba(126, 92, 63, 0.16)',
+                    '--brand': '#8f6a49',
+                    '--brand-strong': '#6f4f35',
+                    '--accent': '#7e8a52',
+                    '--gold': '#d7b285',
+                    '--shadow': 'rgba(83, 54, 28, 0.12)',
+                };
+
+                const darkTheme = {
+                    '--canvas': '#19130f',
+                    '--canvas-strong': '#231a14',
+                    '--panel': 'rgba(35, 26, 20, 0.9)',
+                    '--panel-strong': '#2a1f18',
+                    '--ink': '#f6efe7',
+                    '--muted': '#c1ad9a',
+                    '--line': 'rgba(255, 224, 196, 0.14)',
+                    '--brand': '#d0a67c',
+                    '--brand-strong': '#b98c64',
+                    '--accent': '#8da06c',
+                    '--gold': '#d9b48a',
+                    '--shadow': 'rgba(0, 0, 0, 0.35)',
+                };
+
+                const applyTheme = (theme) => {
+                    const vars = theme === 'dark' ? darkTheme : lightTheme;
+                    Object.entries(vars).forEach(([key, value]) => {
+                        root.style.setProperty(key, value);
+                    });
+                    root.dataset.theme = theme;
+                    root.classList.toggle('dark', theme === 'dark');
+                };
+
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    applyTheme('dark');
+                } else {
+                    applyTheme('light');
+                }
+
+                const syncThemeIcon = () => {
+                    document.querySelectorAll('[data-theme-icon]').forEach((icon) => {
+                        icon.textContent = root.classList.contains('dark') ? '☀' : '☾';
+                    });
+                };
+
+                const toggleTheme = () => {
+                    const nextTheme = root.classList.contains('dark') ? 'light' : 'dark';
+                    applyTheme(nextTheme);
+                    localStorage.setItem('theme', nextTheme);
+                    syncThemeIcon();
+                };
+
+                window.toggleTheme = toggleTheme;
+
+                const bindThemeToggle = () => {
+                    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+                        if (button.dataset.themeManual) {
+                            return;
+                        }
+                        if (button.dataset.themeBound) {
+                            return;
+                        }
+                        button.dataset.themeBound = '1';
+                        button.addEventListener('click', toggleTheme);
+                    });
+                    syncThemeIcon();
+                };
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', bindThemeToggle);
+                } else {
+                    bindThemeToggle();
+                }
+            })();
+        </script>
     </body>
 </html>
