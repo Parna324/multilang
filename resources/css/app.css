@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --canvas: #f7efe5;
+        --canvas-strong: #efe2d1;
+        --panel: rgba(255, 250, 244, 0.84);
+        --panel-strong: #fff7ef;
+        --ink: #433126;
+        --muted: #796351;
+        --line: rgba(126, 92, 63, 0.16);
+        --brand: #8f6a49;
+        --brand-strong: #6f4f35;
+        --accent: #7e8a52;
+        --gold: #d7b285;
+        --shadow: rgba(83, 54, 28, 0.12);
+    }
+
+    .dark {
+        --canvas: #19130f;
+        --canvas-strong: #231a14;
+        --panel: rgba(35, 26, 20, 0.9);
+        --panel-strong: #2a1f18;
+        --ink: #f6efe7;
+        --muted: #c1ad9a;
+        --line: rgba(255, 224, 196, 0.14);
+        --brand: #d0a67c;
+        --brand-strong: #b98c64;
+        --accent: #8da06c;
+        --gold: #d9b48a;
+        --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family:
+            Figtree,
+            ui-sans-serif,
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            sans-serif;
+        background:
+            radial-gradient(
+                circle at top left,
+                rgba(255, 255, 255, 0.72),
+                transparent 38%
+            ),
+            linear-gradient(180deg, #fcf7f0 0%, #f6eee4 45%, #f4eadf 100%);
+        color: var(--ink);
+    }
+
+    .dark body {
+        background:
+            radial-gradient(
+                circle at top left,
+                rgba(255, 255, 255, 0.08),
+                transparent 38%
+            ),
+            linear-gradient(180deg, #1a130f 0%, #14100d 45%, #0f0b09 100%);
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: "Playfair Display", Georgia, serif;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatSoft {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmerLine {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@layer components {
+    .glass-panel {
+        border: 1px solid var(--line);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 252, 248, 0.92),
+            rgba(247, 238, 228, 0.84)
+        );
+        box-shadow: 0 24px 50px -24px var(--shadow);
+        backdrop-filter: blur(16px);
+    }
+
+    .store-card {
+        border: 1px solid var(--line);
+        background: var(--panel-strong);
+        box-shadow: 0 18px 40px -26px var(--shadow);
+        @apply overflow-hidden rounded-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl;
+    }
+
+    .product-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        border: 1px solid var(--line);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 251, 246, 0.98),
+            rgba(245, 235, 223, 0.9)
+        );
+        box-shadow: 0 18px 44px -28px var(--shadow);
+        transition:
+            transform 0.5s ease,
+            box-shadow 0.5s ease,
+            border-color 0.5s ease;
+    }
+
+    .product-card::before {
+        content: "";
+        @apply pointer-events-none absolute inset-x-6 top-0 h-px opacity-0 transition duration-500;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(143, 106, 73, 0.75),
+            transparent
+        );
+    }
+
+    .product-card:hover::before {
+        @apply opacity-100;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(143, 106, 73, 0.32);
+        box-shadow: 0 28px 60px -32px rgba(83, 54, 28, 0.22);
+    }
+
+    .pill-button {
+        background: linear-gradient(135deg, var(--brand), var(--brand-strong));
+        color: #fffaf5;
+        box-shadow: 0 18px 36px -20px rgba(111, 79, 53, 0.48);
+        @apply inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition duration-300 focus:outline-none focus:ring-4;
+    }
+
+    .pill-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 24px 40px -20px rgba(111, 79, 53, 0.56);
+        filter: saturate(1.05);
+    }
+
+    .reveal-card {
+        animation: slideUp 0.65s ease both;
+        animation-delay: var(--delay, 0ms);
+    }
+
+    .floating-card {
+        animation: floatSoft 5s ease-in-out infinite;
+        animation-delay: var(--float-delay, 0ms);
+    }
+
+    .section-band {
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 251, 246, 0.92),
+            rgba(243, 232, 220, 0.95)
+        );
+    }
+
+    .section-band::before {
+        content: "";
+        @apply absolute left-0 top-0 h-px w-full opacity-70;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(143, 106, 73, 0.55),
+            transparent
+        );
+        animation: shimmerLine 3.5s linear infinite;
+    }
+
+    .theme-panel {
+        border: 1px solid var(--line);
+        background: rgba(255, 248, 241, 0.85);
+        box-shadow: 0 16px 36px -28px var(--shadow);
+        backdrop-filter: blur(14px);
+    }
+
+    .theme-chip {
+        background: rgba(255, 252, 248, 0.74);
+        border: 1px solid rgba(126, 92, 63, 0.14);
+        color: var(--muted);
+    }
+}

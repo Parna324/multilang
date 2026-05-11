@@ -1,0 +1,17 @@
+{
+    "name": "LocalLingua Bazaar",
+    "short_name": "LocalLingua",
+    "description": "A multilingual online store for nearby local products.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#059669",
+    "icons": [
+        {
+            "src": "/pwa-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
